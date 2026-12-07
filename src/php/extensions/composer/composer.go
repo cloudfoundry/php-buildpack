@@ -263,7 +263,9 @@ func (e *ComposerExtension) matchVersion(constraint string, availableVersions []
 	}
 
 	// AND constraint (multiple constraints): check all
-	// Must check BEFORE single operators, as ">=8.3.0 <8.4.0" contains spaces
+	// Must check BEFORE single operators, as space-separated ranges like
+	// ">=8.3.0 <8.4.0" contain spaces. This is generic Composer syntax and
+	// stays relevant for whichever PHP lines the buildpack ships.
 	if strings.Contains(constraint, " ") {
 		parts := strings.Fields(constraint)
 		candidates := availableVersions
