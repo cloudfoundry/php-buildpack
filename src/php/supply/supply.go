@@ -667,13 +667,13 @@ export PHP_INI_SCAN_DIR=$DEPS_DIR/%s/php/etc/php.ini.d
 }
 
 // getConfigPathForPHPVersion returns the config path for a PHP version
-// Maps versions like "8.1.29" to config paths like "php/8.1.x"
+// Maps versions like "8.3.37" to config paths like "php/8.3.x"
 func (s *Supplier) getConfigPathForPHPVersion(version string) string {
-	// Extract major.minor from version (e.g., "8.1.29" -> "8.1")
+	// Extract major.minor from version (e.g., "8.3.37" -> "8.3")
 	parts := strings.Split(version, ".")
 	if len(parts) < 2 {
-		s.Log.Warning("Invalid PHP version format: %s, using php/8.1.x as fallback", version)
-		return "php/8.1.x"
+		s.Log.Warning("Invalid PHP version format: %s, using php/8.3.x as fallback", version)
+		return "php/8.3.x"
 	}
 
 	majorMinor := fmt.Sprintf("%s.%s", parts[0], parts[1])
