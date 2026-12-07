@@ -6,6 +6,9 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime"
+	"sort"
+	"strings"
 
 	"github.com/cloudfoundry/libbuildpack"
 	"github.com/cloudfoundry/php-buildpack/src/php/options"
@@ -14,6 +17,30 @@ import (
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
+
+// embeddedPHPLine returns a PHP release line (major.minor) that has config
+// defaults embedded in the buildpack. Deriving it keeps these tests working
+// when a PHP version reaches EOL and its config defaults are removed, instead
+// of pinning a version that has to be updated by hand.
+func embeddedPHPLine() string {
+	_, file, _, ok := runtime.Caller(0)
+	Expect(ok).To(BeTrue())
+
+	phpConfigDir := filepath.Join(filepath.Dir(file), "..", "config", "defaults", "config", "php")
+	entries, err := os.ReadDir(phpConfigDir)
+	Expect(err).NotTo(HaveOccurred())
+
+	var lines []string
+	for _, entry := range entries {
+		if entry.IsDir() && strings.HasSuffix(entry.Name(), ".x") {
+			lines = append(lines, strings.TrimSuffix(entry.Name(), ".x"))
+		}
+	}
+	Expect(lines).NotTo(BeEmpty())
+	sort.Strings(lines)
+
+	return lines[len(lines)-1]
+}
 
 var _ = Describe("Supply", func() {
 	var (
@@ -239,12 +266,13 @@ var _ = Describe("Supply", func() {
 	Describe("InstallPHP", func() {
 		Context("when PHP version is specified", func() {
 			It("installs the specified PHP version", func() {
+				version := embeddedPHPLine() + ".0"
 				manifest := &testManifest{
 					versions: map[string][]string{
-						"php": {"8.1.31", "8.1.32", "8.2.28"},
+						"php": {version},
 					},
 					defaults: map[string]string{
-						"php": "8.1.32",
+						"php": version,
 					},
 				}
 				installer := &testInstaller{
@@ -264,7 +292,7 @@ var _ = Describe("Supply", func() {
 				}
 
 				opts := &options.Options{
-					PHPVersion: "8.2.28",
+					PHPVersion: version,
 				}
 				supplier.Options = opts
 
@@ -272,18 +300,19 @@ var _ = Describe("Supply", func() {
 				Expect(err).To(BeNil())
 
 				// Verify PHP was installed
-				Expect(installer.installed).To(HaveKeyWithValue("php", "8.2.28"))
+				Expect(installer.installed).To(HaveKeyWithValue("php", version))
 			})
 		})
 
 		Context("when PHP version is not specified", func() {
 			It("installs the default PHP version", func() {
+				version := embeddedPHPLine() + ".0"
 				manifest := &testManifest{
 					versions: map[string][]string{
-						"php": {"8.1.31", "8.1.32", "8.2.28"},
+						"php": {version},
 					},
 					defaults: map[string]string{
-						"php": "8.1.32",
+						"php": version,
 					},
 				}
 				installer := &testInstaller{
@@ -311,7 +340,7 @@ var _ = Describe("Supply", func() {
 				Expect(err).To(BeNil())
 
 				// Should use default version
-				Expect(installer.installed).To(HaveKey("php"))
+				Expect(installer.installed).To(HaveKeyWithValue("php", version))
 			})
 		})
 
