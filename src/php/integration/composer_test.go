@@ -1,12 +1,18 @@
 package integration_test
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
+	"sort"
+	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/cloudfoundry/switchblade"
 	"github.com/sclevine/spec"
+	"gopkg.in/yaml.v2"
 
 	. "github.com/cloudfoundry/switchblade/matchers"
 	. "github.com/onsi/gomega"
@@ -96,24 +102,104 @@ func testComposer(platform switchblade.Platform, fixtures string) func(*testing.
 
 		// Regression test for https://github.com/cloudfoundry/php-buildpack/issues/1220
 		// In v5, pickPHPVersion incorrectly re-evaluated package-level PHP constraints from
-		// composer.lock (e.g. "<8.3.0") and fell back to the default PHP version even when
-		// composer.json explicitly required "^8.3". The fix restores v4 semantics: only the
-		// top-level require.php in composer.json is used for version selection.
-		context("composer.json requires ^8.3 with stale <8.3.0 package constraints in composer.lock", func() {
-			it("selects PHP 8.3, ignoring stale package constraints in composer.lock (issue #1220)", func() {
-				deployment, logs, err := platform.Deploy.
-					Execute(name, filepath.Join(fixtures, "composer_83_version_selection"))
-				Expect(err).NotTo(HaveOccurred(), logs.String)
+		// composer.lock (e.g. an upper bound written before a newer PHP line existed) and
+		// fell back to the default PHP version even when composer.json explicitly required
+		// a newer line. The fix restores v4 semantics: only the top-level require.php in
+		// composer.json is used for version selection.
+		//
+		// The fixture is generated from manifest.yml so it tracks the PHP lines the
+		// buildpack actually ships instead of pinning versions that go stale.
+		context("composer.json requires a non-default PHP line while composer.lock has stale package constraints", func() {
+			it("selects the composer.json line, ignoring stale package constraints in composer.lock (issue #1220)", func() {
+				defaultLine, lines, err := phpReleaseLinesFromManifest(fixtures)
+				Expect(err).NotTo(HaveOccurred())
 
-				// Build log must show the composer.json constraint was read
-				Expect(logs.String()).To(ContainSubstring("Composer requires PHP ^8.3"))
+				// Pick any line other than the default. The stale constraint below
+				// excludes the target line but includes the default, so the buggy
+				// behaviour would fall back to the default PHP version.
+				targetLine := lines[len(lines)-1]
+				if targetLine == defaultLine {
+					targetLine = lines[0]
+				}
+				staleConstraint := ">" + targetLine
+				if versionLineLess(defaultLine, targetLine) {
+					staleConstraint = "<" + targetLine
+				}
 
-				// Build log must show PHP >=8.3 was installed — not the 8.1.x default
-				Expect(logs.String()).To(MatchRegexp(`Installing PHP 8\.[3-9]\.\d+`))
-				Expect(logs.String()).NotTo(MatchRegexp(`Installing PHP 8\.1\.\d+`))
+				appDir := t.TempDir()
+				Expect(os.MkdirAll(filepath.Join(appDir, "htdocs"), 0755)).To(Succeed())
+				Expect(os.MkdirAll(filepath.Join(appDir, ".bp-config"), 0755)).To(Succeed())
 
-				// The running app must confirm it is executing on PHP >=8.3
-				Eventually(deployment).Should(Serve(MatchRegexp(`PHP Version: 8\.[3-9]`)))
+				composerJSON := fmt.Sprintf(`{
+    "name": "cloudfoundry/composer_version_selection",
+    "description": "Regression fixture for issue #1220: composer.json requires the %s PHP line while composer.lock carries a stale %s package constraint",
+    "require": {
+        "php": "%s.*"
+    }
+}
+`, targetLine, staleConstraint, targetLine)
+				Expect(os.WriteFile(filepath.Join(appDir, "composer.json"), []byte(composerJSON), 0644)).To(Succeed())
+
+				// A metapackage needs no download, so the fixture exercises PHP
+				// version selection without pulling in real Composer dependencies.
+				composerLock := fmt.Sprintf(`{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "",
+    "packages": [
+        {
+            "name": "cloudfoundry/legacy-dependency",
+            "version": "1.0.0",
+            "type": "metapackage",
+            "require": {
+                "php": "%s"
+            }
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": [],
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {},
+    "platform-dev": [],
+    "plugin-api-version": "2.2.0"
+}
+`, staleConstraint)
+				Expect(os.WriteFile(filepath.Join(appDir, "composer.lock"), []byte(composerLock), 0644)).To(Succeed())
+
+				// The stale lock cannot be installed against the newer PHP line, so
+				// ignore platform requirements: this test covers buildpack version
+				// selection, not Composer dependency resolution.
+				optionsJSON := `{
+    "COMPOSER_INSTALL_OPTIONS": ["--no-interaction", "--no-dev", "--ignore-platform-reqs"]
+}
+`
+				Expect(os.WriteFile(filepath.Join(appDir, ".bp-config", "options.json"), []byte(optionsJSON), 0644)).To(Succeed())
+
+				indexPHP := `<?php
+// Regression test for https://github.com/cloudfoundry/php-buildpack/issues/1220
+// Outputs the running PHP major.minor version so the integration test can assert
+// that the line required by composer.json was selected, not the default.
+echo 'PHP Version: ' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION;
+`
+				Expect(os.WriteFile(filepath.Join(appDir, "htdocs", "index.php"), []byte(indexPHP), 0644)).To(Succeed())
+
+				deployment, logs, err := platform.Deploy.Execute(name, appDir)
+				Expect(err).NotTo(HaveOccurred())
+
+				// Build log must show the composer.json constraint was read...
+				Expect(logs.String()).To(ContainSubstring("Composer requires PHP " + targetLine + ".*"))
+				// ...and that the required line was installed, not the default line.
+				Expect(logs.String()).To(MatchRegexp(`Installing PHP ` + regexp.QuoteMeta(targetLine) + `\.\d+`))
+				Expect(logs.String()).NotTo(MatchRegexp(`Installing PHP ` + regexp.QuoteMeta(defaultLine) + `\.\d+`))
+
+				// The running app must confirm it executes on the required line.
+				Eventually(deployment).Should(Serve(ContainSubstring("PHP Version: " + targetLine)))
 			})
 		})
 
@@ -156,4 +242,90 @@ func testComposer(platform switchblade.Platform, fixtures string) func(*testing.
 			})
 		}
 	}
+}
+
+// phpReleaseLinesFromManifest returns the default PHP release line and all PHP
+// release lines (major.minor) the buildpack ships for the current stack. Reading
+// them from manifest.yml keeps integration tests valid when PHP versions are
+// added or removed instead of pinning versions in test code or fixtures.
+func phpReleaseLinesFromManifest(fixtures string) (string, []string, error) {
+	data, err := os.ReadFile(filepath.Join(fixtures, "..", "manifest.yml"))
+	if err != nil {
+		return "", nil, err
+	}
+
+	var manifest struct {
+		DefaultVersions []struct {
+			Name    string `yaml:"name"`
+			Version string `yaml:"version"`
+		} `yaml:"default_versions"`
+		Dependencies []struct {
+			Name     string   `yaml:"name"`
+			Version  string   `yaml:"version"`
+			CFStacks []string `yaml:"cf_stacks"`
+		} `yaml:"dependencies"`
+	}
+	if err := yaml.Unmarshal(data, &manifest); err != nil {
+		return "", nil, err
+	}
+
+	var defaultLine string
+	for _, v := range manifest.DefaultVersions {
+		if v.Name == "php" {
+			defaultLine = strings.TrimSuffix(v.Version, ".x")
+		}
+	}
+
+	seen := map[string]bool{}
+	var lines []string
+	for _, d := range manifest.Dependencies {
+		if d.Name != "php" {
+			continue
+		}
+		if len(d.CFStacks) > 0 && !containsString(d.CFStacks, settings.Stack) {
+			continue
+		}
+		parts := strings.Split(d.Version, ".")
+		if len(parts) < 2 {
+			continue
+		}
+		line := parts[0] + "." + parts[1]
+		if !seen[line] {
+			seen[line] = true
+			lines = append(lines, line)
+		}
+	}
+	sort.Slice(lines, func(i, j int) bool { return versionLineLess(lines[i], lines[j]) })
+
+	if defaultLine == "" || len(lines) < 2 {
+		return "", nil, fmt.Errorf("manifest.yml must define a default PHP line and at least two PHP lines for stack %q (default: %q, lines: %v)", settings.Stack, defaultLine, lines)
+	}
+
+	return defaultLine, lines, nil
+}
+
+func containsString(values []string, want string) bool {
+	for _, value := range values {
+		if value == want {
+			return true
+		}
+	}
+	return false
+}
+
+// versionLineLess compares release lines such as "8.9" and "8.10" numerically.
+func versionLineLess(a, b string) bool {
+	partsA := strings.Split(a, ".")
+	partsB := strings.Split(b, ".")
+	for i := 0; i < len(partsA) && i < len(partsB); i++ {
+		ai, errA := strconv.Atoi(partsA[i])
+		bi, errB := strconv.Atoi(partsB[i])
+		if errA != nil || errB != nil {
+			return partsA[i] < partsB[i]
+		}
+		if ai != bi {
+			return ai < bi
+		}
+	}
+	return len(partsA) < len(partsB)
 }

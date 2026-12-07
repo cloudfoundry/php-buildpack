@@ -19,7 +19,7 @@ This document provides comprehensive coverage of all features supported by the P
 | Category | Features | Test Status | User Docs |
 |----------|----------|-------------|-----------|
 | **Web Servers** | HTTPD, Nginx, FPM-only, Custom pools | ✅ Full | ✅ Complete |
-| **PHP Versions** | 8.3.x, 8.2.x, 8.1.x, 8.0.x | ✅ Full | ✅ Complete |
+| **PHP Versions** | 8.3.x, 8.4.x, 8.5.x | ✅ Full | ✅ Complete |
 | **Extensions** | 30+ standard + custom | ✅ Full | ✅ Complete |
 | **APM** | NewRelic, AppDynamics, Dynatrace | ✅ Full | ✅ Complete |
 | **Sessions** | Redis, Memcached | ⚠️ Implicit | ✅ Complete |

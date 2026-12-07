@@ -295,7 +295,7 @@ These values **cannot be known at staging time**, so configuration files use tem
 
 ### Example: nginx.conf Template
 
-**At staging time** (`defaults/config/nginx/nginx.conf`):
+**At staging time** (`src/php/config/defaults/config/nginx/nginx.conf`):
 
 ```nginx
 server {

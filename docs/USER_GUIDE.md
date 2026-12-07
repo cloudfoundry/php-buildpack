@@ -152,7 +152,7 @@ PHP-FPM will listen on `127.0.0.1:9000` for FastCGI connections.
 ```json
 {
   "require": {
-    "php": "^8.2"
+    "php": "^8.3"
   }
 }
 ```
@@ -160,14 +160,14 @@ PHP-FPM will listen on `127.0.0.1:9000` for FastCGI connections.
 **Option 2: Via .bp-config/options.json**
 ```json
 {
-  "PHP_VERSION": "8.2.x"
+  "PHP_VERSION": "8.3.x"
 }
 ```
 
 **Available Versions:**
+- PHP 8.5.x
+- PHP 8.4.x
 - PHP 8.3.x
-- PHP 8.2.x
-- PHP 8.1.x
 
 ---
 
@@ -252,7 +252,7 @@ env[CF_INSTANCE_INDEX] = ${CF_INSTANCE_INDEX}
 ```json
 {
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "ext-mbstring": "*",
     "ext-pdo": "*",
     "ext-pdo_mysql": "*",
@@ -382,7 +382,7 @@ The buildpack automatically detects `composer.json` and runs `composer install`.
 ```json
 {
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "monolog/monolog": "^3.0",
     "guzzlehttp/guzzle": "^7.0"
   }
@@ -531,7 +531,7 @@ Sessions automatically use Memcached!
 ```json
 {
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "cakephp/cakephp": "^5.0"
   }
 }
@@ -550,7 +550,7 @@ web: php artisan migrate --force && $HOME/.bp/bin/start
 ```json
 {
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "laravel/framework": "^10.0"
   }
 }
@@ -578,7 +578,7 @@ Create `.bp-config/options.json`:
 ```json
 {
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "symfony/framework-bundle": "^6.0"
   }
 }
@@ -599,7 +599,7 @@ Create `.bp-config/options.json`:
 ```json
 {
   "require": {
-    "php": "^8.2",
+    "php": "^8.3",
     "laminas/laminas-mvc": "^3.0"
   }
 }
@@ -775,7 +775,7 @@ Complete reference of available options:
 
 ```json
 {
-  "PHP_VERSION": "8.2.x",
+  "PHP_VERSION": "8.3.x",
   "WEB_SERVER": "httpd",
   "WEBDIR": "htdocs",
   "LIBDIR": "lib",
@@ -788,7 +788,7 @@ Complete reference of available options:
 ```
 
 **Options:**
-- `PHP_VERSION` - PHP version to install (e.g., "8.2.x", "8.1.27")
+- `PHP_VERSION` - PHP version to install (e.g., "8.3.x", "8.4.28")
 - `WEB_SERVER` - Web server choice: "httpd", "nginx", or "none"
 - `WEBDIR` - Document root directory (default: "htdocs")
 - `LIBDIR` - Library directory (default: "lib")
