@@ -6,7 +6,7 @@ default_versions:
 - name: httpd
   version: 2.4.71
 - name: nginx
-  version: 1.31.9
+  version: 1.31.11
 - name: composer
   version: 2.11.2
 url_to_dependency_map:
@@ -118,21 +118,21 @@ dependencies:
   source: http://nginx.org/download/nginx-1.30.9.tar.gz
   source_sha256: ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039
 - name: nginx
-  version: 1.31.9
-  uri: https://buildpacks.cloudfoundry.org/dependencies/nginx-static/nginx-static_1.31.9_linux_x64_cflinuxfs4_16d95929.tgz
-  sha256: 16d95929769b8ae3ae761827076f9c4bd4e004828fd55493ef794401070f8fe1
+  version: 1.31.11
+  uri: https://buildpacks.cloudfoundry.org/dependencies/nginx-static/nginx-static_1.31.11_linux_x64_cflinuxfs4_419512c8.tgz
+  sha256: 419512c84aef99c097f83e5999131e9baf591a814176a8b902153c91fc2dcd76
   cf_stacks:
   - cflinuxfs4
-  source: http://nginx.org/download/nginx-1.31.9.tar.gz
-  source_sha256: a11c5eeee2e257f4478f0e649f84b0040787d277d2d3e5233952aa6b6dcb80ad
+  source: http://nginx.org/download/nginx-1.31.11.tar.gz
+  source_sha256: 70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e
 - name: nginx
-  version: 1.31.9
-  uri: https://buildpacks.cloudfoundry.org/dependencies/nginx-static/nginx-static_1.31.9_linux_x64_cflinuxfs5_5d8fe6cb.tgz
-  sha256: 5d8fe6cbb40258d47062f7fe14baf1fb44f1867151a80f753a2133f44e6db16e
+  version: 1.31.11
+  uri: https://buildpacks.cloudfoundry.org/dependencies/nginx-static/nginx-static_1.31.11_linux_x64_cflinuxfs5_ad41eb0a.tgz
+  sha256: ad41eb0a59abe8487fa04d3ca1b59bd793d17a0f3165cd0ad2c9422dfcad8755
   cf_stacks:
   - cflinuxfs5
-  source: http://nginx.org/download/nginx-1.31.9.tar.gz
-  source_sha256: a11c5eeee2e257f4478f0e649f84b0040787d277d2d3e5233952aa6b6dcb80ad
+  source: http://nginx.org/download/nginx-1.31.11.tar.gz
+  source_sha256: 70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e
 - name: php
   version: 8.2.36
   uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.2.36_linux_x64_cflinuxfs4_c7ed81b0.tgz
