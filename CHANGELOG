@@ -1,4 +1,4 @@
-v5.1.7 Dec  , 2026
+v5.1.7 Dec 13, 2026
 =====================
 SECURITY: Update bundled nginx to the December 2026 security release (1.30.9 / 1.31.11), fixing 6 CVEs
 
