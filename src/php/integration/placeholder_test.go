@@ -67,17 +67,17 @@ func testPlaceholders(platform switchblade.Platform, fixtures string) func(*test
 				Expect(body).To(MatchRegexp(`PHP Version 8\.3\.\d+`))
 			})
 
-			it("resolves {PHP_82_LATEST} in options.json to actual version", func() {
+			it("resolves {PHP_84_LATEST} in options.json to actual version", func() {
 				deployment, logs, err := platform.Deploy.
 					WithEnv(map[string]string{
 						"BP_DEBUG": "1",
 					}).
-					Execute(name, filepath.Join(fixtures, "php_82_version_placeholder"))
+					Execute(name, filepath.Join(fixtures, "php_84_version_placeholder"))
 				Expect(err).NotTo(HaveOccurred(), logs.String)
 
-				// Should resolve {PHP_82_LATEST} to actual version like 8.2.29
-				Expect(logs).To(ContainLines(MatchRegexp(`Installing PHP 8\.2\.\d+`)))
-				Expect(logs).NotTo(ContainSubstring("Installing PHP {PHP_82_LATEST}"))
+				// Should resolve {PHP_84_LATEST} to actual version like 8.4.28
+				Expect(logs).To(ContainLines(MatchRegexp(`Installing PHP 8\.4\.\d+`)))
+				Expect(logs).NotTo(ContainSubstring("Installing PHP {PHP_84_LATEST}"))
 
 				Eventually(deployment).Should(Serve(
 					ContainSubstring("PHP Version"),

@@ -38,7 +38,7 @@ This document provides a comprehensive comparison between the v4.x (Python) and 
 | `ADMIN_EMAIL` | ✅ | ✅ | ✅ | Default: `admin@localhost` |
 | `PHP_VERSION` | ✅ | ✅ | ✅ | Supports version placeholders |
 | `PHP_DEFAULT` | ✅ | ✅ | ✅ | From manifest |
-| `PHP_XX_LATEST` | ✅ | ✅ | ✅ | `PHP_81_LATEST`, `PHP_82_LATEST`, `PHP_83_LATEST` |
+| `PHP_XX_LATEST` | ✅ | ✅ | ✅ | `PHP_83_LATEST`, `PHP_84_LATEST`, `PHP_85_LATEST` |
 | `PHP_EXTENSIONS` | ✅ | ✅ | ✅ | Default: `["bz2","zlib","curl"]` |
 | `ZEND_EXTENSIONS` | ✅ | ✅ | ✅ | Default: `[]` |
 | `PHP_MODULES` | ✅ | ✅ | ✅ | |
@@ -224,8 +224,8 @@ def service_environment(ctx):
 | `@{ZEND_EXTENSIONS}` | ✅ | ✅ | PHP | Zend extension directives |
 | `@{PHP_FPM_CONF_INCLUDE}` | ✅ | ✅ | PHP-FPM | Include directive for fpm.d |
 | `{PHP_83_LATEST}` | ✅ | ✅ | Options | Resolved to actual version |
-| `{PHP_82_LATEST}` | ✅ | ✅ | Options | Resolved to actual version |
-| `{PHP_81_LATEST}` | ✅ | ✅ | Options | Resolved to actual version |
+| `{PHP_84_LATEST}` | ✅ | ✅ | Options | Resolved to actual version |
+| `{PHP_85_LATEST}` | ✅ | ✅ | Options | Resolved to actual version |
 
 ---
 

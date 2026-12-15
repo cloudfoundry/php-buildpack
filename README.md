@@ -104,7 +104,7 @@ The project is broken down into the following directories:
     - `hooks/` - Lifecycle hooks (dynatrace integration)
     - `integration/` - Integration tests
     - `unit/` - Unit tests
-  - `defaults/` - Default configuration files
+  - `src/php/config/defaults/` - Embedded default configuration files (php.ini, php-fpm.conf, httpd/nginx config)
   - `fixtures/` - Test fixtures and sample applications
   - `scripts/` - Build and test scripts
 

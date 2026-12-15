@@ -263,7 +263,9 @@ func (e *ComposerExtension) matchVersion(constraint string, availableVersions []
 	}
 
 	// AND constraint (multiple constraints): check all
-	// Must check BEFORE single operators, as ">=8.1.0 <8.3.0" contains spaces
+	// Must check BEFORE single operators, as space-separated ranges like
+	// ">=8.3.0 <8.4.0" contain spaces. This is generic Composer syntax and
+	// stays relevant for whichever PHP lines the buildpack ships.
 	if strings.Contains(constraint, " ") {
 		parts := strings.Fields(constraint)
 		candidates := availableVersions
@@ -882,7 +884,7 @@ func (e *ComposerExtension) setupPHPConfig(ctx *extensions.Context) error {
 		return fmt.Errorf("PHP_VERSION not set in context")
 	}
 
-	// Extract major.minor version (e.g., "8.1.32" -> "8.1")
+	// Extract major.minor version (e.g., "8.3.37" -> "8.3")
 	versionParts := strings.Split(phpVersion, ".")
 	if len(versionParts) < 2 {
 		return fmt.Errorf("invalid PHP version format: %s", phpVersion)

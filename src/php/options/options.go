@@ -55,7 +55,7 @@ type Options struct {
 	// Internal flags
 	OptionsJSONHasPHPExtensions bool `json:"OPTIONS_JSON_HAS_PHP_EXTENSIONS,omitempty"`
 
-	// Dynamic PHP version tracking (e.g., PHP_81_LATEST, PHP_82_LATEST)
+	// Dynamic PHP version tracking (e.g., PHP_83_LATEST, PHP_84_LATEST)
 	PHPVersions map[string]string `json:"-"`
 }
 
@@ -85,14 +85,16 @@ func LoadOptions(bpDir, buildDir string, manifest Manifest, logger *libbuildpack
 		}
 	}
 
-	// Build PHP version map (e.g., PHP_81_LATEST, PHP_82_LATEST)
+	// Build the PHP_XX_LATEST placeholder map from the versions in manifest.yml.
+	// No placeholders are hardcoded: adding or removing a PHP line in the
+	// manifest automatically adds or removes the matching placeholder.
 	phpVersions := manifest.AllDependencyVersions("php")
 	versionsByLine := make(map[string][]string)
 
 	for _, version := range phpVersions {
 		parts := strings.Split(version, ".")
 		if len(parts) >= 2 {
-			// Create key like "PHP_81_LATEST" for PHP 8.1.x
+			// Create key like "PHP_83_LATEST" for the 8.3.x line
 			key := fmt.Sprintf("PHP_%s%s_LATEST", parts[0], parts[1])
 			versionsByLine[key] = append(versionsByLine[key], version)
 		}
