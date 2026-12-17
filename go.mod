@@ -4,7 +4,7 @@ go 1.24.0
 
 require (
 	github.com/Dynatrace/libbuildpack-dynatrace v1.9.0
-	github.com/cloudfoundry/libbuildpack v0.0.0-20261012122722-6cd465089938
+	github.com/cloudfoundry/libbuildpack v0.0.0-20261217125413-11db36b1adc2
 	github.com/cloudfoundry/switchblade v0.9.5
 	github.com/onsi/ginkgo/v2 v2.27.2
 	github.com/onsi/gomega v1.38.2
