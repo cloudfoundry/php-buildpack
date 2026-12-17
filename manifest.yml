@@ -134,13 +134,13 @@ dependencies:
   source: http://nginx.org/download/nginx-1.31.11.tar.gz
   source_sha256: 70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e
 - name: php
-  version: 8.2.36
-  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.2.36_linux_x64_cflinuxfs4_c7ed81b0.tgz
-  sha256: c7ed81b00329e4c241bac8d97d997935ebe56b5e5a5a9de8379b5df91c661756
+  version: 8.2.37
+  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.2.37_linux_x64_cflinuxfs4_1826b483.tgz
+  sha256: 1826b48385ab3a52434aebe00abb85aca4a1894b3696c7f734ce35a26a3ca3ce
   cf_stacks:
   - cflinuxfs4
-  source: https://php.net/distributions/php-8.2.36.tar.gz
-  source_sha256: c871dbdc1cd3d898e48632c8b5fcc73f1b0e1cbb15ef816579ced7f2ae1696a8
+  source: https://php.net/distributions/php-8.2.37.tar.gz
+  source_sha256: 39f30a037ac1370d4bc4a656d40f73c4997b83bcabebb458c4f64a23e97f2ee1
   dependencies:
   - name: amqp
     version: 2.1.2
@@ -262,13 +262,13 @@ dependencies:
   - name: zlib
     version:
 - name: php
-  version: 8.2.36
-  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.2.36_linux_x64_cflinuxfs5_881bf823.tgz
-  sha256: 881bf823d3235cf6a3dd1a5666778e96b4eed9e1b910b692b83c9eb4f8ecfbdb
+  version: 8.2.37
+  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.2.37_linux_x64_cflinuxfs5_07592075.tgz
+  sha256: 07592075d3d0680cb68d4428c88c655275dd01fafe56196b09a9d70dd4c27c45
   cf_stacks:
   - cflinuxfs5
-  source: https://php.net/distributions/php-8.2.36.tar.gz
-  source_sha256: c871dbdc1cd3d898e48632c8b5fcc73f1b0e1cbb15ef816579ced7f2ae1696a8
+  source: https://php.net/distributions/php-8.2.37.tar.gz
+  source_sha256: 39f30a037ac1370d4bc4a656d40f73c4997b83bcabebb458c4f64a23e97f2ee1
   dependencies:
   - name: amqp
     version: 2.1.2
@@ -390,13 +390,13 @@ dependencies:
   - name: zlib
     version:
 - name: php
-  version: 8.3.37
-  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.3.37_linux_x64_cflinuxfs4_28f17c77.tgz
-  sha256: 28f17c77cf34d99e60c5067b09477a4c7b5cc439ff9a9036e1316f906027aa40
+  version: 8.3.38
+  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.3.38_linux_x64_cflinuxfs4_b98f26c2.tgz
+  sha256: b98f26c2105e7a3fd3d95c6598019ed15e591ebcbb0f0d50d1034a48fdd67235
   cf_stacks:
   - cflinuxfs4
-  source: https://php.net/distributions/php-8.3.37.tar.gz
-  source_sha256: cdd2ed867cb104ececff7c0292142c807c68a6b6da1b114ead4d586fba628a4f
+  source: https://php.net/distributions/php-8.3.38.tar.gz
+  source_sha256: ca6f298ed88d636d0e5ae32e48d4676f9046ef1d1b7acdea8384a92a1e789c2e
   dependencies:
   - name: amqp
     version: 2.1.2
@@ -518,13 +518,13 @@ dependencies:
   - name: zlib
     version:
 - name: php
-  version: 8.3.37
-  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.3.37_linux_x64_cflinuxfs5_f8791ea4.tgz
-  sha256: f8791ea4e4c84acc1da43650e7863653d1a181173cfc87f1b18fb2a6ac27d60a
+  version: 8.3.38
+  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.3.38_linux_x64_cflinuxfs5_575cb175.tgz
+  sha256: 575cb17563e3d663fdfa369d8a8c4716db6fab3282ca8d0c3cafc5d770ec5d99
   cf_stacks:
   - cflinuxfs5
-  source: https://php.net/distributions/php-8.3.37.tar.gz
-  source_sha256: cdd2ed867cb104ececff7c0292142c807c68a6b6da1b114ead4d586fba628a4f
+  source: https://php.net/distributions/php-8.3.38.tar.gz
+  source_sha256: ca6f298ed88d636d0e5ae32e48d4676f9046ef1d1b7acdea8384a92a1e789c2e
   dependencies:
   - name: amqp
     version: 2.1.2
@@ -646,13 +646,13 @@ dependencies:
   - name: zlib
     version:
 - name: php
-  version: 8.4.28
-  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.4.28_linux_x64_cflinuxfs4_cc36580c.tgz
-  sha256: cc36580c4e3421123869fa936c3727c69e6eedd09ddb342f7ea89a5bf6a4086c
+  version: 8.4.29
+  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.4.29_linux_x64_cflinuxfs4_85830cb5.tgz
+  sha256: 85830cb5e246ed377c302aefcbf04237c141a8f54456a636171153757bcab260
   cf_stacks:
   - cflinuxfs4
-  source: https://php.net/distributions/php-8.4.28.tar.gz
-  source_sha256: deffc88c60fcfb99f683a9f6689e9c91cf41b7cba50bd5f01a232a98c27f2cd4
+  source: https://php.net/distributions/php-8.4.29.tar.gz
+  source_sha256: af98d3953944696a41a2264fbea8551170ebbcc933527dc846d93ff17849097a
   dependencies:
   - name: amqp
     version: 2.1.2
@@ -766,13 +766,13 @@ dependencies:
   - name: zlib
     version:
 - name: php
-  version: 8.4.28
-  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.4.28_linux_x64_cflinuxfs5_278583e7.tgz
-  sha256: 278583e7ab2f95d0595c061a666088cc1d63691051923782bff1815b3d6e3bd1
+  version: 8.4.29
+  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.4.29_linux_x64_cflinuxfs5_8aff819c.tgz
+  sha256: 8aff819cb576da30365287ee09f342dc5e8e7173f8897c0847bc10ecef9e68d4
   cf_stacks:
   - cflinuxfs5
-  source: https://php.net/distributions/php-8.4.28.tar.gz
-  source_sha256: deffc88c60fcfb99f683a9f6689e9c91cf41b7cba50bd5f01a232a98c27f2cd4
+  source: https://php.net/distributions/php-8.4.29.tar.gz
+  source_sha256: af98d3953944696a41a2264fbea8551170ebbcc933527dc846d93ff17849097a
   dependencies:
   - name: amqp
     version: 2.1.2
@@ -886,13 +886,13 @@ dependencies:
   - name: zlib
     version:
 - name: php
-  version: 8.5.13
-  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.5.13_linux_x64_cflinuxfs4_f6fc2f88.tgz
-  sha256: f6fc2f881b2d50b72834435f36ce3a2dc8a824e3bd4c2a625f1fb704800825ef
+  version: 8.5.14
+  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.5.14_linux_x64_cflinuxfs4_bdd1f692.tgz
+  sha256: bdd1f692632bd5a407e92ca5ca99d043088c3d0179f6f5b8d453382f75a2a1b1
   cf_stacks:
   - cflinuxfs4
-  source: https://php.net/distributions/php-8.5.13.tar.gz
-  source_sha256: 3aeb20a7e667e197929747f76047409196f91f0172357439319cba344df8b3e1
+  source: https://php.net/distributions/php-8.5.14.tar.gz
+  source_sha256: d8dc44125cc86137dbd5d8fa15852ecf319705c07d67ee8068656ee385742ca1
   dependencies:
   - name: amqp
     version: 2.2.0
@@ -1002,13 +1002,13 @@ dependencies:
   - name: zlib
     version:
 - name: php
-  version: 8.5.13
-  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.5.13_linux_x64_cflinuxfs5_8447f363.tgz
-  sha256: 8447f363b860a22d813152a6536ef8d2a235f3554928f536955a558826de98bf
+  version: 8.5.14
+  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.5.14_linux_x64_cflinuxfs5_c60071d2.tgz
+  sha256: c60071d2363d1d203d38b5f0ad5be917f2a7bd234fbefc146626b5f69e3d9f27
   cf_stacks:
   - cflinuxfs5
-  source: https://php.net/distributions/php-8.5.13.tar.gz
-  source_sha256: 3aeb20a7e667e197929747f76047409196f91f0172357439319cba344df8b3e1
+  source: https://php.net/distributions/php-8.5.14.tar.gz
+  source_sha256: d8dc44125cc86137dbd5d8fa15852ecf319705c07d67ee8068656ee385742ca1
   dependencies:
   - name: amqp
     version: 2.2.0
