@@ -135,8 +135,8 @@ dependencies:
   source_sha256: 70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e
 - name: php
   version: 8.2.37
-  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.2.37_linux_x64_cflinuxfs4_1826b483.tgz
-  sha256: 1826b48385ab3a52434aebe00abb85aca4a1894b3696c7f734ce35a26a3ca3ce
+  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.2.37_linux_x64_cflinuxfs4_534c1f3c.tgz
+  sha256: 534c1f3cf73a5fc6b39aa3e3594592d32214ffe339a20563713ed8f700ec6047
   cf_stacks:
   - cflinuxfs4
   source: https://php.net/distributions/php-8.2.37.tar.gz
@@ -263,8 +263,8 @@ dependencies:
     version:
 - name: php
   version: 8.2.37
-  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.2.37_linux_x64_cflinuxfs5_07592075.tgz
-  sha256: 07592075d3d0680cb68d4428c88c655275dd01fafe56196b09a9d70dd4c27c45
+  uri: https://buildpacks.cloudfoundry.org/dependencies/php/php_8.2.37_linux_x64_cflinuxfs5_276f9a23.tgz
+  sha256: 276f9a2346ea4808a83369f68934a1d56c97caf4695c6c516f64d7e99d59420c
   cf_stacks:
   - cflinuxfs5
   source: https://php.net/distributions/php-8.2.37.tar.gz
